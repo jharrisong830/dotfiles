@@ -1,9 +1,15 @@
 # .zprofile
 # use to set path and editor
 
+# set homebrew shellenv, if installed
 if [[ -d /opt/homebrew ]] ; then
     eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [[ -d /home/linuxbrew/.linuxbrew ]] ; then
+    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+fi
 
+# if homebrew set up, then set path
+if [[ -n $HOMEBREW_PREFIX ]] ; then
     if [[ -d $HOMEBREW_PREFIX/opt/python/libexec/bin ]] ; then 
         export PATH="$HOMEBREW_PREFIX/opt/python/libexec/bin:$PATH"
     fi
