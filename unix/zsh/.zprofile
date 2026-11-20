@@ -4,11 +4,17 @@
 if [[ -d /opt/homebrew ]] ; then
     eval "$(/opt/homebrew/bin/brew shellenv)"
 
-    # add brew python to front of path
-    export PATH="$HOMEBREW_PREFIX/opt/python/libexec/bin:$PATH";
-    
-    # add brew git to front of path
-    export PATH="$HOMEBREW_PREFIX/opt/git/bin:$PATH";
+    if [[ -d $HOMEBREW_PREFIX/opt/python/libexec/bin ]] ; then 
+        export PATH="$HOMEBREW_PREFIX/opt/python/libexec/bin:$PATH"
+    fi
+
+    if [[ -d $HOMEBREW_PREFIX/opt/git/bin ]] ; then 
+        export PATH="$HOMEBREW_PREFIX/opt/git/bin:$PATH"
+    fi
+
+    if [[ -d $HOMEBREW_PREFIX/opt/rustup/bin ]] ; then 
+        export PATH="$HOMEBREW_PREFIX/opt/rustup/bin:$PATH"
+    fi
 fi
 
 if [[ -d $HOME/.zsh/bin ]] ; then
