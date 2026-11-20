@@ -5,9 +5,3 @@ location: "{HOME}/{NAME}"
 name: ".npmrc"
 location: "{HOME}/{NAME}"
 ---
-name: ".prettierignore"
-location: "{HOME}/{NAME}"
----
-name: ".prettierrc"
-location: "{HOME}/{NAME}"
----
