@@ -16,7 +16,7 @@ Initial setup after cloning: `git submodule update --init --recursive` (also ava
 
 Top-level directories group configs by OS scope:
 
-- `common/` — cross-platform tool configs (claude, codex, git, js/prettier/npm/bun, nvim, alacritty, btop,
+- `common/` — cross-platform tool configs (claude, codex, git, js/npm/bun, nvim, alacritty, btop,
   ghostty, vscodium, zed)
 - `unix/` — zsh and yay (Arch package manager) configs, Unix-only
 - `macos/` — iTerm2 and Terminal.app configs
@@ -46,18 +46,21 @@ darwin:
 - Per-OS overrides (`darwin:`, `linux:`, `win32:`) can change `location` or set `shouldLink: false` to skip
   linking on that platform
 - `name` can differ from the target filename — e.g. `common/claude/.dotfiles` maps `CLAUDE-code.md` to
-  `{HOME}/.claude/CLAUDE.md`, and `common/claude/skills/.dotfiles` maps skill directories from
-  `common/claude/skills/*` to `{HOME}/.claude/skills/*`
+  `{HOME}/.claude/CLAUDE.md`, and also links the whole `skills` directory to `{HOME}/.claude/skills`. Because
+  that link is the directory itself, anything Claude Code writes into `~/.claude/skills` lands in this repo
+  (e.g. the untracked `skills/synced/` folder from claude.ai skill sync, disabled by `syncClaudeAiSkills` in
+  `settings.json`)
 - Commented-out blocks (`# name: ...`) are configs staged in the repo but intentionally not linked yet (see
-  `common/alacritty/.dotfiles`, `common/bdfm/.dotfiles`, `common/zed/.dotfiles`)
+  `common/bdfm/.dotfiles`, `common/zed/.dotfiles`, `common/codex/.dotfiles`)
 
 When adding a new managed file, add or extend the `.dotfiles` block in that directory rather than inventing a
 new mechanism, and match the existing per-OS override style.
 
 ## Claude Code / Codex configs are dogfooded here
 
-`common/claude/` and `common/codex/` hold this user's actual global Claude Code and Codex CLI configuration,
-symlinked to `~/.claude` and `~/.codex`. They are kept in parallel:
+`common/claude/` and `common/codex/` hold this user's actual global Claude Code and Codex CLI configuration.
+`common/claude/` is symlinked to `~/.claude`; Codex linking to `~/.codex` is currently disabled (every block in
+`common/codex/.dotfiles` is commented out). The two are still kept in parallel:
 
 - `common/claude/CLAUDE-code.md` -> `~/.claude/CLAUDE.md`, `common/codex/AGENTS.md` -> `~/.codex/AGENTS.md` —
   equivalent global instructions for each tool
