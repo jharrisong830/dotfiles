@@ -7,12 +7,16 @@
   "permissions": {
     "allow": [
       "Bash(./mvnw test)",
-      "Bash(./mvnw * test)",
-      "Bash(./mvnw test *)",
-      "Bash(./mvnw * test *)"
+      "Bash(./mvnw test *)"
     ],
     "defaultMode": "default"
   },
+  "model": "sonnet",
+  "worktree": {
+    "baseRef": "head"
+  },
+  "workflowKeywordTriggerEnabled": false,
+  "respondToBashCommands": false,
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline.sh"
@@ -21,14 +25,20 @@
     "enabled": true,
     "autoAllowBashIfSandboxed": false,
     "excludedCommands": [
-      "Bash(./mvnw test)",
-      "Bash(./mvnw * test)",
-      "Bash(./mvnw test *)",
-      "Bash(./mvnw * test *)"
+      "./mvnw test",
+      "./mvnw test *"
     ]
   },
+  "clawdFileProgressEnabled": true,
   "effortLevel": "medium",
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "tui": "fullscreen",
   "autoMemoryEnabled": false,
-  "theme": "dark",
-  "tui": "fullscreen"
+  "syncClaudeAiSkills": false,
+  "syncClaudeAiPlugins": false,
+  "theme": "dark"
 }

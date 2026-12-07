@@ -37,6 +37,10 @@
 - Bugs or issues outside the scope of the current task should be flagged and noted for later — do not fix them as part of the current task
 - If you identify a problem with code you just wrote — whether during explanation or on reflection — flag it and suggest a correction immediately rather than moving on silently; still ask before making the change
 
+## Shell Commands
+- Permission allow rules match commands by prefix, so a command that matches a rule runs without a prompt only if its literal prefix is unchanged
+- For commands covered by an allow rule (e.g. `./mvnw test`), keep the command and subcommand adjacent and put all flags and options at the very end, e.g. `./mvnw test -Dtest=Foo`, never `./mvnw -Dtest=Foo test`
+
 # Code Quality
 - After making any code change, you must run the relevant test suite before reporting the task complete. If no test suite covers the touched code, state that explicitly rather than omitting the step.
 - Do not report a task as done without showing the test/lint/build output, or stating why a step could not be run.
